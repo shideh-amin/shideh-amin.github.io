@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوت‌نامه عروسی شیده و امین</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon-heart.svg">
+<meta name="description" content="دعوت‌نامه عروسی شیده و امین؛ در آغاز فصل تازه‌ای از زندگی‌مان، حضور شما شادی این روز را برای ما دوچندان خواهد کرد.">
+<link rel="canonical" href="https://shideh-amin.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="شیده و امین">
+<meta property="og:title" content="دعوت‌نامه عروسی شیده و امین">
+<meta property="og:description" content="در آغاز فصل تازه‌ای از زندگی‌مان، حضور شما شادی این روز را برای ما دوچندان خواهد کرد. برای دیدن دعوت‌نامه و ثبت پاسخ، پیوند را باز کنید.">
+<meta property="og:url" content="https://shideh-amin.github.io/">
+<meta property="og:image" content="https://shideh-amin.github.io/images/first-page-postal-envelope.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="941">
+<meta property="og:image:height" content="1672">
+<meta property="og:image:alt" content="جلد کارت دعوت عروسی شیده و امین">
+<style>
+@font-face { font-family: 'BMitra'; src: url('fonts/BMitra.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; font-family: 'BMitra', serif; font-size: 18px; }
+#toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.stage { width: min(100%, 560px); }
+.card-frame { position: relative; overflow: hidden; border-radius: 16px; background-color: #f5f0e8; transition: height .35s ease; }
+.panel { display: none; cursor: pointer; }
+.cover-panel { display: block; }
+#toggle:checked ~ .stage .cover-panel { display: none; }
+#toggle:checked ~ .stage .invite-panel { display: block; }
+.panel img { display: block; width: 100%; height: auto; box-shadow: 0 8px 28px rgba(65,49,32,.14); }
+.panel img, .opening-video { border-radius: 16px; }
+.panel:focus-visible { outline: 2px solid #626246; outline-offset: -2px; }
+.opening-video { position: absolute; inset: 0 0 auto; display: block; width: 100%; height: auto; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease; }
+.stage.is-opening .opening-video { opacity: 1; visibility: visible; }
+.stage.is-revealing .opening-video { opacity: 0; }
+.stage.is-opening .hint { visibility: hidden; }
+.hint { margin: 12px 0 0; text-align: center; color: #746b5d; font: 16px/1.8 'BMitra', serif; }
+.rsvp { display: none; max-width: 430px; margin: 24px auto 12px; padding: 28px 24px; background: #f8f3e9; color: #514b3c; border: 1px solid #d5c9ad; border-radius: 22px; font: 20px/2.6 'BMitra', serif; }
+#toggle:checked ~ .stage .rsvp { display: block; }
+.rsvp-heading { text-align: center; margin-bottom: 22px; }
+.rsvp-heading p, .rsvp-heading h2 { margin: 0; font-weight: 400; }
+.rsvp-couple { color: #626246; font-size: 23px; }
+.rsvp-heading h2 { font-size: 30px; line-height: 2.5; }
+.rsvp-subtitle { font-size: 18px; }
+.rsvp-ornament { color: #626246; font: 28px/1.4 'BMitra', serif; margin-bottom: 10px; }
+.rsvp-field { display: grid; gap: 7px; margin-top: 16px; }
+.rsvp-field > label, .rsvp legend { font-size: 19px; }
+.rsvp input[type="text"], .rsvp input[type="tel"] { width: 100%; min-width: 0; border: 1px solid #d5c9ad; background: #fffcf5; color: #514b3c; border-radius: 9px; padding: 8px 14px; font: inherit; }
+.rsvp input[type="tel"] { min-height: 54px; font: 18px/1.8 'BMitra', serif; }
+.rsvp fieldset { border: 0; padding: 0; margin: 20px 0 0; min-width: 0; }
+.rsvp legend { padding: 0; margin-bottom: 8px; }
+.rsvp-choices { display: grid; gap: 9px; }
+.rsvp-choice { display: flex; gap: 10px; align-items: center; padding: 6px 12px; border: 1px solid #d5c9ad; border-radius: 9px; background: #fffcf5; cursor: pointer; }
+.rsvp-choice:has(input:checked) { border-color: #626246; background: #ecebdf; }
+.rsvp input[type="radio"] { accent-color: #626246; flex-shrink: 0; }
+.rsvp button { width: 100%; margin-top: 24px; padding: 6px 20px; border: 1px solid #626246; border-radius: 10px; background: #626246; color: #fffdf6; font: inherit; cursor: pointer; }
+.rsvp button:disabled { opacity: .65; cursor: default; }
+.rsvp :focus-visible { outline: 2px solid #626246; outline-offset: 3px; }
+.rsvp-note, .rsvp-status { margin: 14px 0 0; font-size: 17px; line-height: 2.5; }
+.rsvp-status[data-state="error"] { color: #8d302a; }
+.rsvp-status[data-state="success"] { color: #43512e; }
+.rsvp [hidden] { display: none !important; }
+@media (max-width: 400px) { .rsvp { padding: 24px 18px; } .rsvp-heading h2 { font-size: 27px; } }
+.scroll-cue { display:none; text-align:center; margin:12px auto; width:48px; }
+#toggle:checked ~ .stage .scroll-cue { display:block; }
+.wedding-footer { text-align:center; padding:24px; color:#626246; font:26px/2.5 "BMitra",serif; }
+.lt1-section { display: none; padding: 28px 0 12px; color: #5d5145; text-align: center; font: 17px/2 'BMitra', serif; scroll-margin-top: 20px; }
+#toggle:checked ~ .stage .lt1-section { display: block; }
+.lt1-section__title { display: flex; align-items: center; gap: 20px; max-width: 390px; margin: 0 auto 10px; font-size: 26px; line-height: 1.8; }
+.lt1-section__title::before, .lt1-section__title::after { content: ''; flex: 1; height: 1px; background: #d0cbc1; }
+.lt1-event__venue p { margin: 8px 0; }
+.lt1-event__venue-name { font-size: 18px; font-weight: bold; }
+.lt1-event__venue-address { color: #8e826b; padding: 0 8px; }
+.lt1-event__reception { font-size: 17px; }
+.lt1-event__reception span { font-weight: bold; }
+.lt1-event__map { position: relative; margin-top: 26px; width: 100%; height: 220px; overflow: hidden; border-radius: 14px; background: #e8e4da; }
+.lt1-event__map iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.wed-card-map-marker { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); pointer-events: none; }
+.lt1-event__links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 460px; margin: 22px auto 0; }
+.lt1-event__link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 80px; padding: 10px 3px; border: 1px solid #d7c9a9; border-radius: 8px; color: #5d5145; text-decoration: none; font-size: 16px; }
+.lt1-event__link:hover { background: #ecebdf; }
+.lt1-event__link:focus-visible { outline: 2px solid #626246; outline-offset: 3px; }
+.lt1-event__link img { display: block; }
+@media (max-width: 360px) { .lt1-event__links { gap: 6px; } .lt1-event__link { font-size: 14px; } }
+</style>
+</head>
+<body>
+<input id="toggle" type="checkbox" tabindex="-1" aria-hidden="true">
+<main class="stage">
+  <div class="card-frame">
+  <label class="panel cover-panel" for="toggle" role="button" tabindex="0" aria-label="باز کردن دعوت‌نامه">
+    <img src="images/first-page-postal-envelope.jpg" width="941" height="1672" alt="جلد دعوت‌نامه؛ برای باز کردن لمس کنید">
+    <p class="hint">برای باز کردن دعوت‌نامه روی تصویر بزنید</p>
+  </label>
+  <label class="panel invite-panel" for="toggle" role="button" tabindex="0" aria-label="برگشت به جلد دعوت‌نامه">
+    <img src="images/second-page-wedding-invitation-final(new).png" width="1080" height="1920" alt="متن دعوت‌نامه؛ برای برگشت لمس کنید">
+  </label>
+  <video id="opening-video" class="opening-video" src="images/wedding-gatefold-web.mp4" poster="images/first-page-postal-envelope.jpg" width="768" height="1366" preload="auto" muted playsinline aria-hidden="true"></video>
+  </div>
+  <a class="scroll-cue" href="#eventaddress" aria-label="پایین بروید"><img src="images/scroll-down.gif" width="40" height="40" alt="پایین بروید"></a>
+  <section class="lt1-section is-lt-revealed" id="eventaddress" data-lt-reveal="" aria-labelledby="eventaddress-title">
+    <h2 class="lt1-section__title" id="eventaddress-title"><span>نشانی</span></h2>
+    <div class="lt1-event__venue">
+      <p class="lt1-event__venue-name">باغ عمارت صدرا</p>
+      <p class="lt1-event__venue-address">شهریار، بزرگراه باغستان، جاده رضی آباد، باغ عمارت صدرا</p>
+      <p class="lt1-event__reception"><span>پذیرایی:</span> شیرینی و شام</p>
+    </div>
+    <div class="lt1-event__map">
+      <iframe src="https://maps.google.com/maps?ll=35.661053261663%2C51.096483972102&amp;z=15&amp;output=embed&amp;hl=fa" loading="lazy" title="نقشه‌ی محل مراسم"></iframe>
+      <img class="wed-card-map-marker" src="images/navigation/marker.png" alt="" width="32" height="34" aria-hidden="true">
+    </div>
+    <nav class="lt1-event__links" aria-label="انتخاب مسیریاب">
+      <a class="lt1-event__link" href="https://nshn.ir/maps?destination=35.6610533%2C51.096484&amp;type=drive" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با نشان"><img src="images/navigation/neshan.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>نشان</span></a>
+      <a class="lt1-event__link" href="https://www.google.com/maps/dir/?api=1&amp;destination=35.6610533%2C51.096484&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با گوگل مپ"><img src="images/navigation/google-map.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>گوگل مپ</span></a>
+      <a class="lt1-event__link" href="https://balad.ir/location?latitude=35.6610533&amp;longitude=51.096484&amp;zoom=16" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با بلد"><img src="images/navigation/balad.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>بلد</span></a>
+      <a class="lt1-event__link" href="https://waze.com/ul?ll=35.6610533%2C51.096484&amp;navigate=yes&amp;zoom=17&amp;utm_source=wedcard" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با ویز"><img src="images/navigation/waze.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ویز</span></a>
+    </nav>
+  </section>
+  <section class="rsvp" aria-labelledby="rsvp-title">
+    <div class="rsvp-heading">
+      <div class="rsvp-ornament" aria-hidden="true">❦</div>
+      <p class="rsvp-couple">شیده و امین</p>
+      <h2 id="rsvp-title">همراه ما خواهید بود؟</h2>
+      <p class="rsvp-subtitle">در آغاز فصل تازه‌ای از زندگی‌مان، حضور شما شادی این روز را برای ما دوچندان خواهد کرد.</p>
+    </div>
+    <form id="rsvp-form">
+      <div class="rsvp-field">
+        <label for="rsvp-family">نام و نام خانوادگی</label>
+        <input id="rsvp-family" name="family" type="text" autocomplete="name" maxlength="100" required>
+      </div>
+      <div class="rsvp-field">
+        <label for="rsvp-phone">شمارهٔ تماس</label>
+        <input id="rsvp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" dir="ltr" required>
+      </div>
+      <fieldset>
+        <legend>آیا در مراسم عروسی همراه ما خواهید بود؟</legend>
+        <div class="rsvp-choices">
+          <label class="rsvp-choice"><input type="radio" name="attendance" value="yes" checked required>با خوشحالی می‌آیم.</label>
+          <label class="rsvp-choice"><input type="radio" name="attendance" value="no">متاسفانه امکان حضور ندارم.</label>
+        </div>
+      </fieldset>
+      <button id="rsvp-submit" type="submit" disabled>ثبت پاسخ</button>
+      <p class="rsvp-note">شمارهٔ تماس برای هماهنگی جشن دریافت می‌شود.</p>
+      <p id="rsvp-status" class="rsvp-status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </section>
+  <footer class="wedding-footer">شیده❤امین</footer>
+</main>
+<audio id="wedding-music" src="Idea%201%20-%20Gibran%20Alcocer.mp3" autoplay preload="auto"></audio>
+<script>
+const music = document.getElementById('wedding-music');
+
+function playMusic() {
+  music.play().then(() => {
+    music.removeEventListener('canplay', playMusic);
+    document.removeEventListener('click', playMusic);
+    document.removeEventListener('keydown', playMusic);
+  }).catch(error => {
+    // Browsers may require a guest's tap before allowing audible playback.
+    if (error.name !== 'NotAllowedError') {
+      console.warn('Unable to play invitation music.', error);
+    }
+  });
+}
+
+document.addEventListener('click', playMusic);
+document.addEventListener('keydown', playMusic);
+music.addEventListener('canplay', playMusic, { once: true });
+playMusic();
+</script>
+<script src="rsvp.js"></script>
+<script src="invitation.js"></script>
+</body>
+</html>
