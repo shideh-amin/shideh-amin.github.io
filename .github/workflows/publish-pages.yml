@@ -1,0 +1,87 @@
+name: Publish GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      - name: Prepare the published site
+        shell: bash
+        run: |
+          python_command=python3
+          if [ "$RUNNER_OS" = Windows ]; then
+            python_command=python
+          fi
+          "$python_command" - <<'PY'
+          import os
+          from pathlib import Path
+          import shutil
+
+          workspace = Path(os.environ['GITHUB_WORKSPACE'])
+          site = Path(os.environ['RUNNER_TEMP']) / (
+              f"wedding-pages-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+          )
+          site.mkdir()
+          required = ('index.html', 'invitation.js', 'rsvp.js')
+          optional = ('Idea 1 - Gibran Alcocer.mp3', 'favicon.ico', 'robots.txt')
+          asset_types = {
+              'images': {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif', '.svg', '.ico', '.mp4', '.webm'},
+              'fonts': {'.ttf', '.otf', '.woff', '.woff2', '.txt', '.md'},
+          }
+
+          def stage(source):
+              relative = source.relative_to(workspace)
+              if any(part.startswith('.') for part in relative.parts):
+                  return
+              if not source.is_file() or source.is_symlink() or source.resolve() != source.absolute():
+                  raise SystemExit(f'Expected a regular publishable file: {relative}')
+              destination = site / relative
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, destination)
+
+          for name in required:
+              stage(workspace / name)
+          for name in optional:
+              source = workspace / name
+              if source.is_file():
+                  stage(source)
+          for folder, extensions in asset_types.items():
+              for source in (workspace / folder).rglob('*'):
+                  if source.is_file() and source.suffix.lower() in extensions:
+                      stage(source)
+          PY
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/wedding-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
