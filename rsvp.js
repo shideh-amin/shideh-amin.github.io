@@ -1,11 +1,10 @@
 // Set this to the deployed Google Apps Script /exec URL before publishing.
 const RSVP_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbxwBRH5xMMta2IcEd9LqAYho5yloO7wc06kGgqGde2NtbXVI3LZxpIrzVr0CU03sAVZ/exec";
+  "https://script.google.com/macros/s/AKfycbye8ukMemaR7mFo_L3VWjz7lwVAkLFBtXpSgwNrIpG-4KfbhhwhJO8a03j5oMcjytf0/exec";
 
 (() => {
   const form = document.getElementById('rsvp-form');
   const family = form.elements.namedItem('family');
-  const phone = form.elements.namedItem('phone');
   const submit = document.getElementById('rsvp-submit');
   const status = document.getElementById('rsvp-status');
   const configured = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(RSVP_ENDPOINT);
@@ -13,11 +12,6 @@ const RSVP_ENDPOINT =
   let saved = false;
   let lastPayload = '';
   let requestId = '';
-
-  function digits(value) {
-    return value.replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 1776))
-      .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632));
-  }
 
   function attendance() {
     return form.querySelector('input[name="attendance"]:checked').value;
@@ -29,7 +23,7 @@ const RSVP_ENDPOINT =
     status.hidden = false;
   }
 
-  [family, phone].forEach(input => {
+  [family].forEach(input => {
     input.addEventListener('input', () => input.setCustomValidity(''));
   });
   submit.disabled = !configured;
@@ -41,14 +35,11 @@ const RSVP_ENDPOINT =
     event.preventDefault();
     if (!configured || pending || saved) return;
 
-    const normalizedPhone = digits(phone.value).replace(/[\s()\-]/g, '');
     family.setCustomValidity(family.value.trim() ? '' : 'لطفاً نام و نام خانوادگی را وارد کنید.');
-    phone.setCustomValidity(/^\+?\d{7,15}$/.test(normalizedPhone) ? '' : 'لطفاً شمارهٔ تماس معتبر وارد کنید.');
     if (!form.reportValidity()) return;
 
     const payload = {
       family: family.value.trim(),
-      phone: normalizedPhone,
       attendance: attendance(),
       // The deployed endpoint requires this legacy field; count only the respondent.
       guests: attendance() === 'yes' ? 1 : 0
